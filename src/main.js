@@ -43,7 +43,7 @@ function choisir(v, retenir) { const u = haut.length && !simple ? avance() : 0; 
   if (retenir) scrollTo({ top: v ? sections[Math.min(10, Math.floor(u))].offsetTop - 60 : 0 }); if (!v) demarrer() }
 async function demarrer() {
   if (!monde) { try { const [{ creerMonde }] = await Promise.all([import('./monde.js'), Promise.race([document.fonts.load('800 120px "Bricolage Grotesque Variable"', 'Éé'), new Promise(ok => setTimeout(ok, 3000))])]); monde = creerMonde($('#monde'), { calme }); await monde.pret } catch (e) { console.warn('3D indisponible, version simple affichée', e); monde = null; choisir(true); mode.hidden = true; return } }
-  racine.classList.add('pret'); if (!tour) { avant = performance.now(); tour = requestAnimationFrame(boucle) }
+  racine.classList.add('pret'); versAncre(); if (!tour) { avant = performance.now(); tour = requestAnimationFrame(boucle) }
 }
 
 mode.addEventListener('click', () => choisir(!simple, true))
@@ -51,6 +51,8 @@ addEventListener('resize', mesures); document.fonts?.ready.then(mesures)
 addEventListener('pointermove', e => { if (monde) { monde.souris.x = e.clientX / innerWidth * 2 - 1; monde.souris.y = e.clientY / innerHeight * 2 - 1 } }, { passive: true })
 addEventListener('click', e => { if (simple || !monde || e.target.closest('a,button,summary,details,dialog')) return; const k = monde.touche(e.clientX, e.clientY); if (k >= 0) aller(3, .1625 + k * .125) })
 for (const [i, sel] of [[3, '.agents button'], [4, '.etapes button']]) $$(sel).forEach((b, k) => b.addEventListener('click', () => { if (!simple) aller(i, .1625 + k * .125) }))
+function versAncre() { if (simple) return; const i = sections.findIndex(s => '#' + s.id === location.hash); if (i >= 0) requestAnimationFrame(() => aller(i, arret(i), true)) }
+addEventListener('hashchange', versAncre)
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || simple) return; const i = sections.findIndex(s => '#' + s.id === a.getAttribute('href')); if (i < 0) return; e.preventDefault(); aller(i, arret(i)); if (a.classList.contains('evite') || a.classList.contains('petit-bouton')) $('a,button', pans[i])?.focus({ preventScroll: true }) })
 $('#legal-ouvre').addEventListener('click', () => $('#legal').showModal())
 // au clavier, la scene suit l'element atteint
