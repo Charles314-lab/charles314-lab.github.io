@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# notes de travail, gardees sur le Mac
+DESIGN.md

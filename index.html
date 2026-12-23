@@ -2,31 +2,175 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Charles II Mbandi, développeur web, mobile et IA à Bamako. Sites, applications, automatisation, formation IA, motion design et 3D.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Charles II Mbandi, développeur web, mobile et IA">
+<meta property="og:description" content="Une porte s'ouvre dans la nuit. Entrez voir ce que je construis.">
+<meta property="og:type" content="website">
 <title>Charles II Mbandi, développeur web, mobile et IA</title>
-<style>
-*{box-sizing:border-box;margin:0}
-body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;background:#000;color:#F1F5F8;font:400 1.125rem/1.6 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;padding:32px 24px}
-main{width:100%;max-width:34rem;margin:0 auto}
-h1{font-size:clamp(2.25rem,9vw,3.5rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
-.metier{margin-top:12px;color:#8FC4E8;font-size:1.25rem}
-.suite{margin-top:32px;color:#B8C3CC}
-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;text-decoration:none;color:#0A0A0A;background:#FF9A3D}
-a+a{color:#F1F5F8;background:#1C1C1E;border:1px solid #48484C}
-a:focus-visible{outline:3px solid #8FC4E8;outline-offset:3px}
-</style>
+<link rel="icon" href="./icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<link rel="canonical" href="https://charles314-lab.github.io/">
+<meta property="og:url" content="https://charles314-lab.github.io/">
+<meta property="og:image" content="https://charles314-lab.github.io/apercu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>canvas,.chapitres,#mode,.invite,.agents button::after{display:none!important}.panneau,.suite article{position:static!important;opacity:1!important;transform:none!important;height:auto!important;width:auto!important;pointer-events:auto!important;display:block!important;text-align:left!important}.panneau::before,.suite article::before{display:none!important}.suite article{padding:18px 0}.panneau{padding:40px 24px!important}.deux-temps,dialog{display:block!important;position:static!important}.suite>.titre{position:static!important;text-align:left!important}#legal-ouvre,dialog form{display:none}#moi{position:static!important;height:340px!important;width:auto!important}.t2,.couches li,.lames li,.etapes li{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
+<a class="evite" href="#contact">Aller au contact</a>
+<canvas id="monde" aria-hidden="true"></canvas>
+<div id="eclat" aria-hidden="true"></div>
+
+<header class="barre">
+  <a class="nom" href="#porte">Charles II Mbandi</a>
+  <div class="barre-actions">
+    <button id="mode" type="button" aria-pressed="false">Version simple</button>
+    <a class="petit-bouton" href="#contact">Me contacter</a>
+  </div>
+</header>
+
+<nav class="chapitres" aria-label="Chapitres"><ul>
+  <li><a href="#porte"><span>Entrée</span></a></li>
+  <li><a href="#web"><span>Web</span></a></li>
+  <li><a href="#mobile"><span>Mobile</span></a></li>
+  <li><a href="#ia"><span>IA</span></a></li>
+  <li><a href="#orchestrer"><span>Orchestration</span></a></li>
+  <li><a href="#motion"><span>Motion design</span></a></li>
+  <li><a href="#automatisation"><span>Automatisation</span></a></li>
+  <li><a href="#projets"><span>Réalisations</span></a></li>
+  <li><a href="#aussi"><span>Autres compétences</span></a></li>
+  <li><a href="#parcours"><span>Parcours</span></a></li>
+  <li><a href="#contact"><span>Contact</span></a></li>
+</ul></nav>
+
 <main>
-<h1>Charles II Mbandi</h1>
-<p class="metier">Développeur web, mobile et IA</p>
-<p class="suite">Mon CV en ligne arrive bientôt. En attendant, retrouvez-moi ici :</p>
-<nav aria-label="Profils">
-<a href="https://www.linkedin.com/in/charles-ll-mbandi-mbandi-495bb1279/">LinkedIn</a>
-<a href="https://github.com/Charles314-lab">GitHub</a>
-</nav>
+<section id="porte" data-h="150"><div class="panneau accueil">
+  <img id="moi" src="./img/charles.webp" width="605" height="1240" alt="Charles II Mbandi, souriant, en tenue bleue" fetchpriority="high">
+  <h1><span class="mot">Charles</span> <span class="mot">II</span> <span class="mot">Mbandi</span></h1>
+  <p class="chapo">Développeur web, mobile et IA, à Bamako.</p>
+  <p class="invite">Faites défiler pour entrer</p>
+</div></section>
+
+<section id="web" data-h="380"><div class="panneau gauche"><div class="bloc">
+  <h2 class="titre">Web</h2>
+  <p>Dessiné, codé, mis en ligne et hébergé par moi. Celui-ci existe : c'est SchoolSync, mon logiciel pour les écoles.</p>
+  <ul class="outils"><li>PHP et Laravel</li><li>JavaScript</li><li>PostgreSQL, MySQL</li><li>Docker, Linux</li></ul>
+  <a class="bouton" href="https://schoolsync-ml.com" target="_blank" rel="noopener">Ouvrir SchoolSync</a>
+</div></div></section>
+
+<section id="mobile" data-h="360"><div class="panneau droite"><div class="bloc">
+  <h2 class="titre">Mobile</h2>
+  <p>Une application a quatre couches. Je construis les quatre.</p>
+  <ol class="couches">
+    <li><strong>L'écran</strong> que le doigt touche</li>
+    <li><strong>La logique</strong> qui décide</li>
+    <li><strong>Les données</strong> qui restent, même sans réseau</li>
+    <li><strong>Le serveur</strong> qui relie tout le monde</li>
+  </ol>
+</div></div></section>
+
+<section id="ia" data-h="480"><div class="panneau gauche"><div class="bloc">
+  <h2 class="titre">IA</h2>
+  <p>Je crée des collaborateurs IA pour votre métier.</p>
+  <ul class="agents">
+    <li><button type="button">Community manager</button><p>Je prépare vos publications de la semaine, je les mets au format de chaque réseau, et j'attends votre accord avant de publier.</p></li>
+    <li><button type="button">Recherche</button><p>Vous posez une question. Je lis des dizaines de pages, je recoupe, et je rends une note courte avec mes sources.</p></li>
+    <li><button type="button">Secrétaire</button><p>Je trie vos courriels, je signale ce qui est urgent et je prépare les réponses en brouillon. Vous relisez, vous envoyez.</p></li>
+    <li><button type="button">Recrutement</button><p>Je lis chaque CV, je le compare à la fiche de poste et j'explique mon avis. La décision reste à vous.</p></li>
+    <li><button type="button">Appels d'offres</button><p>Je relève la date limite, les pièces à fournir et les critères de l'avis, puis je pré-remplis le dossier.</p></li>
+    <li><button type="button">Surveillance</button><p>Chaque matin, je vérifie vos sites et vos sauvegardes. S'il y a un problème, vous le savez avant vos clients.</p></li>
+  </ul>
+</div></div></section>
+
+<section id="orchestrer" data-h="480"><div class="panneau droite"><div class="bloc">
+  <h2 class="titre">Orchestrer</h2>
+  <p>Je maîtrise la chaîne entière. Je conçois le projet de A à Z avant de le confier à l'IA, puis je dirige les agents.</p>
+  <ol class="etapes">
+    <li><button type="button">Cadrer</button><p>Le besoin, les règles, et ce que l'outil ne fera pas.</p></li>
+    <li><button type="button">Concevoir</button><p>Les parcours, les écrans, les données : tout est décidé avant la première ligne de code.</p></li>
+    <li><button type="button">Écrire les consignes</button><p>Des prompts précis, avec exemples et limites, testés puis corrigés.</p></li>
+    <li><button type="button">Répartir le travail</button><p>Un agent code, un autre teste, un troisième cherche les failles.</p></li>
+    <li><button type="button">Relier</button><p>Agents, messagerie, fichiers et bases de données forment un seul système intelligent.</p></li>
+    <li><button type="button">Contrôler</button><p>Je vérifie le résultat moi-même. Rien ne part sans un accord humain.</p></li>
+  </ol>
+  <details><summary>Quatre certifications Anthropic, 2026</summary>
+    <ul class="outils"><li>Claude 101</li><li>Claude Code 101</li><li>Claude Platform 101</li><li>Introduction to Claude Cowork</li></ul></details>
+</div></div></section>
+
+<section id="motion" data-h="280"><div class="panneau droite"><div class="bloc">
+  <h2 class="titre">Motion design</h2>
+  <div class="deux-temps">
+    <p class="temps t1">Un plateau, seize poses figées. Ces sculptures ne bougent pas.</p>
+    <p class="temps t2">Douze images par seconde, et elles courent. Le plateau n'a pas changé, c'est votre œil qui anime.</p>
+  </div>
+  <p class="doux">Je monte des publicités et des vidéos d'explication, et je modélise en 3D avec Blender.</p>
+</div></div></section>
+
+<section id="automatisation" data-h="380"><div class="panneau gauche"><div class="bloc">
+  <h2 class="titre">Automa&shy;tisation</h2>
+  <p>Un geste, et le reste suit. Je relie vos outils pour que les tâches répétées se fassent seules.</p>
+  <ol class="recit"><li>Une vente est notée.</li><li>Le reçu part seul.</li><li>Le stock se met à jour.</li><li>Le patron est prévenu.</li></ol>
+  <ul class="outils"><li>n8n</li><li>Notion</li><li>Odoo</li><li>Python</li></ul>
+</div></div></section>
+
+<section id="projets" data-h="620"><div class="panneau suite">
+  <h2 class="titre petit">Réalisations</h2>
+  <article><h3>SchoolSync</h3><p>Mon logiciel pour les écoles : bulletins, présence, emploi du temps, paie des enseignants, messagerie avec les familles.</p><a class="bouton" href="https://schoolsync-ml.com" target="_blank" rel="noopener">Voir le site</a></article>
+  <article><h3>SAMKO Academy</h3><p>Une plateforme de formation publique, avec parcours, leçons et classeurs d'exercices à remplir dans la page.</p><a class="bouton" href="https://elearning.samko.group" target="_blank" rel="noopener">Voir le site</a></article>
+  <article><h3>SAMKO Hub</h3><p>Le montage des dossiers d'appels d'offres. L'IA pré-remplit chaque étape, une personne valide.</p></article>
+  <article><h3>Recrutement en ligne</h3><p>Candidatures, épreuves en ligne et notifications pour la campagne 2026, jusqu'aux 43 conventions de stage envoyées.</p><a class="bouton" href="https://recrutement.samko.group" target="_blank" rel="noopener">Voir le site</a></article>
+  <article><h3>Rapports signés, vérifiables</h3><p>L'espace expert d'une application de rapports d'audit, pour un ordre professionnel. Un code QR prouve que le document est vrai.</p></article>
+  <article><h3>Portail d'un congrès</h3><p>Inscriptions, émargements, questionnaires et évaluations pour 141 participants.</p></article>
+  <article><h3>ERP d'un campement</h3><p>Dix-huit modules pour gérer un campement touristique, et une application Android pour l'équipe sur le terrain.</p></article>
+  <article><h3>Couturier IA</h3><p>Ma recherche personnelle : un programme qui prend les mesures à la caméra et dessine le patron d'un grand boubou.</p></article>
+</div></section>
+
+<section id="aussi" data-h="380"><div class="panneau gauche"><div class="bloc">
+  <h2 class="titre">Et aussi</h2>
+  <p>Un projet demande souvent plus que du code. J'ai le reste dans la poche.</p>
+  <ul class="lames">
+    <li>Design d'interface</li>
+    <li>Support et dépannage</li>
+    <li>Modélisation 3D</li>
+    <li>Montage vidéo</li>
+    <li>Tests et contrôle qualité</li>
+    <li>Sécurité, données personnelles</li>
+    <li>Serveurs et sauvegardes</li>
+    <li>Formations, présentations</li>
+  </ul>
+</div></div></section>
+
+<section id="parcours" data-h="340"><div class="panneau suite centre">
+  <h2 class="titre petit">Parcours</h2>
+  <article><h3>2021</h3><p>Baccalauréat, section allemande.<br>Collège bilingue Les Anges, Bamako</p></article>
+  <article><h3>2024</h3><p>DUT en développement d'applications.<br>HETEC Mali</p></article>
+  <article><h3>2025</h3><p>Licence en développement d'applications, HETEC Mali.<br>En août, j'entre chez SAMKO Group comme stagiaire.</p></article>
+  <article><h3>Février 2026</h3><p>Assistant support informatique et digital, SAMKO Group.<br>Je construis les plateformes du cabinet et j'administre son serveur.</p></article>
+  <article><h3>Juin 2026</h3><p>Chef du département IT, SAMKO Group.<br>Feuille de route, choix techniques, formation des équipes.</p></article>
+</div></section>
+
+<section id="contact" data-h="150"><div class="panneau gauche"><div class="bloc">
+  <h2 class="titre moyen">On ouvre la vôtre ?</h2>
+  <p>Un site, une application, une vidéo, une tâche à automatiser : décrivez-la en trois lignes.</p>
+  <div class="actions">
+    <a class="bouton plein" href="https://wa.me/22374130084?text=Bonjour%20Charles%2C%20je%20viens%20de%20votre%20page.%20J%27ai%20un%20projet%20%3A%20" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="bouton" href="mailto:charlesmbandi2@gmail.com?subject=Un%20projet%20%C3%A0%20construire">charlesmbandi2@gmail.com</a>
+  </div>
+  <div class="actions suivre">
+    <a class="bouton" href="https://www.tiktok.com/@devnuggets404" target="_blank" rel="noopener"><span class="long">Me suivre sur&nbsp;</span>TikTok</a>
+    <a class="bouton" href="https://www.linkedin.com/in/charles-ll-mbandi-mbandi-495bb1279/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="bouton" href="https://github.com/Charles314-lab" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="doux">Français et anglais. Notions d'allemand et de bambara.</p>
+  <button class="lien" id="legal-ouvre" type="button">Mentions légales et données</button>
+</div></div></section>
 </main>
+<dialog id="legal" aria-labelledby="legal-titre"><h2 id="legal-titre">Mentions légales et données</h2>
+<p>Page éditée par Charles II MBANDI MBANDI, Bamako, Mali. Contact : charlesmbandi2@gmail.com. Hébergement : GitHub Pages (GitHub, Inc., États-Unis).</p>
+    <p>Cette page ne dépose aucun cookie, ne mesure pas votre visite et ne contient aucun formulaire. Comme tout hébergeur, GitHub enregistre l'adresse IP des visiteurs pour la sécurité du service. Si vous m'écrivez, votre message sert seulement à vous répondre ; demandez-moi sa suppression quand vous voulez. Les liens vers d'autres sites (WhatsApp, TikTok, LinkedIn, GitHub, SchoolSync, SAMKO Academy, Recrutement) ne s'ouvrent que si vous les touchez ; leurs propres règles s'appliquent alors.</p>
+<form method="dialog"><button class="bouton">Fermer</button></form></dialog>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
