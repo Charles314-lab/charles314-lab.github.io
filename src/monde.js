@@ -82,8 +82,17 @@ export function creerMonde(canvas, { calme = false } = {}) {
   const bloc = (x, y, z, r = .06, s = 3) => new RoundedBoxGeometry(x, y, z, s, Math.min(r, x / 2.01, y / 2.01, z / 2.01))
   const mesh = (g, m, x = 0, y = 0, z = 0, ombre = true) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = ombre; return o }
   const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t }
-  const chargeur = new THREE.TextureLoader(), images = []
-  const image = n => { let fini; images.push(new Promise(ok => { fini = ok })); const t = chargeur.load(`./img/${n}.webp`, x => { rendu.initTexture(x); fini() }, undefined, () => { console.warn('image absente', n); fini() }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t }
+  const images = []
+  // chaque image a un dessin de secours, visible tout de suite : un reseau lent ou coupe ne laisse jamais un ecran noir
+  const secours = { 'schoolsync-mobile': [512, 1056, 'SchoolSync'], schoolsync: [832, 520, 'SchoolSync'], neutron: [832, 520, 'Neutron-Mali'], academy: [832, 520, 'SAMKO Academy'], recrutement: [832, 520, 'Recrutement'] }
+  const image = n => {
+    let fini, essai = 0, attente; images.push(new Promise(ok => { fini = ok })); const [L, H, nom] = secours[n]
+    const t = toile(L, H, (g, w, h) => { const m = w * .08, b = (x, y, l, e, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, l, e, e / 2); g.fill() }; g.fillStyle = '#12304A'; g.fillRect(0, 0, w, h); g.fillStyle = '#F4EFE6'; g.fillRect(0, 0, w, h * .09); b(m, h * .03, w * .3, h * .03, '#12304A')
+      g.font = `800 ${w * (L < H ? .135 : .095)}px ${TITRE}`; g.fillStyle = '#F4EFE6'; g.textBaseline = 'middle'; g.fillText(nom, m, h * .27, w - 2 * m); for (let i = 0; i < 4; i++) b(m, h * (.39 + i * .06), w * [.78, .7, .8, .45][i], h * .022, '#7F9BB3'); b(m, h * .7, w * .5, h * .085, '#FF8A2A') }); t.anisotropy = 8
+    const charger = () => { clearTimeout(attente); const x = new Image(); x.decoding = 'async'
+      x.onload = () => { removeEventListener('online', charger); t.dispose(); t.image = x; t.needsUpdate = true; rendu.initTexture(t); fini() }
+      x.onerror = () => { fini(); if (essai < 6) attente = setTimeout(charger, 1500 * 2 ** essai++) }; x.src = `./img/${n}.webp` + (essai ? `?r=${essai}` : '') }
+    addEventListener('online', charger); charger(); return t }
   const halo = toile(256, 256, (g, w) => { const d = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); d.addColorStop(0, 'rgba(255,255,255,1)'); d.addColorStop(.35, 'rgba(255,255,255,.32)'); d.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = d; g.fillRect(0, 0, w, w) })
   const lueur = (color, w, h, op) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: halo, color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))
   const lieux = Array.from({ length: 9 }, () => { const g = new THREE.Group(); scene.add(g); return g })
