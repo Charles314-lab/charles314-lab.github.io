@@ -33,7 +33,7 @@ function habiller(u) {
   $$('.lames li').forEach((l, i) => l.classList.toggle('vu', u - 8 > .14 + i * .07))
   $$('.couches li').forEach((l, i) => l.classList.toggle('vu', u - 2 > .2 + i * .14))
   pans[5].classList.toggle('anime', u - 5 > .46)
-  for (const [i, N] of [[7, 8], [9, 5]]) { const k = i === 9 ? (u - 9 - .02) / .86 * N - .5 : (u - 7) * N - .5; $$('article', pans[i]).forEach((a, j) => { const d = k - j, v = 1 - doux(.3, .52, Math.abs(d)); a.style.setProperty('--a', v.toFixed(3)); a.style.setProperty('--y', (-d * 90).toFixed(1) + 'px'); a.classList.toggle('la', v > .5) }) }
+  for (const [i, N] of [[7, 9], [9, 5]]) { const k = i === 9 ? (u - 9 - .02) / .86 * N - .5 : (u - 7) * N - .5; $$('article', pans[i]).forEach((a, j) => { const d = k - j, v = 1 - doux(.3, .52, Math.abs(d)); a.style.setProperty('--a', v.toFixed(3)); a.style.setProperty('--y', (-d * 90).toFixed(1) + 'px'); a.classList.toggle('la', v > .5) }) }
 }
 function boucle(ms) {
   if (simple || !monde) { tour = 0; return } tour = requestAnimationFrame(boucle); if (document.hidden) { avant = ms; return }
